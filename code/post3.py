@@ -3,13 +3,13 @@ trained on disjoint halves of the training learners, conditional-calibration che
 measured value, stacking of the measured value into the reference, and the uncertainty about the measurand given the
 reading, u_R = (u_D^2 + u_W^2 + u_g^2)^1/2, kept separate from the repeatability characteristic u_c.
 usage: python post3.py {a09|a17|alg}"""
-import sys, pickle, numpy as np
-sys.path.insert(0, '/tmp/code2'); import mlib as L
+import sys, os, pickle, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config as C; import mlib as L
 from sklearn.linear_model import LogisticRegression
 from scipy.special import logit
 name = sys.argv[1]
-E = np.load(f'/tmp/out2/{name}_events.npz', allow_pickle=True); S = pickle.load(open(f'/tmp/out2/{name}_seq.pkl', 'rb'))
-H = pickle.load(open(f'/tmp/out2/{name}_split.pkl', 'rb')); LG = pickle.load(open(f'/tmp/out2/{name}_logit_unc.pkl', 'rb'))
+E = np.load(f'{C.OUT}/{name}_events.npz', allow_pickle=True); S = pickle.load(open(f'{C.OUT}/{name}_seq.pkl', 'rb'))
+H = pickle.load(open(f'{C.OUT}/{name}_split.pkl', 'rb')); LG = pickle.load(open(f'{C.OUT}/{name}_logit_unc.pkl', 'rb'))
 ok = S['ok'] & E['has']; y = E['y'][ok]; uid = E['uid'][ok]
 uu = np.unique(uid); rng = np.random.default_rng(7); rng.shuffle(uu); folds = np.array_split(uu, 5)
 cl = lambda p: logit(np.clip(p, 1e-4, 1 - 1e-4))
@@ -53,4 +53,4 @@ for fn, (val, uw, ug, uc) in funcs.items():
     print(fn, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in R[fn].items() if k not in ('rows', 'per_event')}, flush=True)
     for r in rows: print('   ', {k: round(v, 3) for k, v in r.items()})
 print('auc', R['auc'])
-pickle.dump(R, open(f'/tmp/out2/{name}_post3.pkl', 'wb'))
+pickle.dump(R, open(f'{C.OUT}/{name}_post3.pkl', 'wb'))

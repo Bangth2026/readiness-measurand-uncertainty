@@ -14,8 +14,11 @@ scikit-learn 1.10.0, torch 2.16.0 (CPU), matplotlib 3.11.2. Four CPU cores; a fu
   (figshare, https://doi.org/10.6084/m9.figshare.25309000).
 - ASSISTments 2017 competition data and KDD Cup 2010 Algebra I 2005-2006 (PSLC DataShop), converted to CSV with
   columns `user_id, order, skills, correct, original` (multiple skills joined with `~~`).
-Set the data paths at the top of `run_all.py`, `seq2.py`, `split2.py`, `logit_unc.py`, `rep2.py`, `sens2.py`,
-`condcal.py` and `worked.py`. Outputs are written to `/tmp/out2/` (edit `O` in the scripts to change).
+Paths are set in `code/config.py`, or with environment variables:
+`READINESS_DATA` (folder with `raw/corr/skill_builder_data_corrected.csv`, `full/assist2017_full.csv`,
+`full/algebra2005_full.csv`), `READINESS_OUT` (intermediate results, default `out/`) and `READINESS_FIG`
+(figures, default `figures/`). Install the versions in `requirements.txt` (`pip install -r requirements.txt`).
+Run every command from the `code/` folder.
 
 ## Order of execution
 | Step | Command | What it produces |
@@ -28,12 +31,15 @@ Set the data paths at the top of `run_all.py`, `seq2.py`, `split2.py`, `logit_un
 | 6 | `python post3.py {a09,a17,alg}` | definitional component by stacked covariance (Eq. 10), within-bin calibration check |
 | 6b | `python post5.py {a09,a17,alg}` | uncertainty about the measurand, u_R = (u_D² + u_c²)^1/2, and its lower bound without u_μ (Eq. 8) |
 | 7 | `python rep2.py a09 20`; `python rep2.py a17 10`; `python rep2.py alg 10` | repeated-partition AUCs, training-data calibration decision |
+| 7b | `python rep_dkt.py a09 100 5` | DKT ensemble and definitional component on five repeated partitions of ASSISTments 2009 (about 30 min) |
 | 8 | `python sens2.py a09`; `python ud_robust.py`; `python condcal.py {a09,a17,alg}`; `python worked.py` | sensitivity, robustness of u_D to the reference, conditional calibration, worked budget |
-| 9 | `python figs5.py`; `python eqs5.py`; `python build5.py` | figures and manuscript build (needs pandoc, python-docx) |
+| 9 | `python figs5.py` | Figures 1-5 |
+
+Manuscript build scripts are kept in `build/` for transparency; they are not needed to reproduce any result.
 
 ## Seeds
 Partition 42; repetitions 100-119; cluster bootstrap 1 (Table 2), 9 (ECE CI), 31 (Table 8); calibration cross-fitting 7;
-second-level cross-fit 8; DKT ensemble seeds 0-4; split-half references seeds 100-101, learner split seed 123.
+second-level cross-fit 8; DKT ensemble seeds 0-4 (repeated partitions: 0-2); split-half references seeds 100-101, learner split seed 123.
 
 ## Licence
 Code: MIT. Data remain under the licences of their providers.

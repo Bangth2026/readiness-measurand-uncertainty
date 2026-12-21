@@ -1,17 +1,17 @@
 """Sequence estimators for revision 2: DKT ensemble (5 seeds), SAKT, optional pyKT-size DKT.
 One input row per original response (multi-skill responses use their first skill; no duplicated rows).
 usage: python seq2.py {a09|a17|alg} [pykt]"""
-import sys, time, pickle, numpy as np, torch, torch.nn as nn
-sys.path.insert(0, '/tmp/code2')
+import sys, os, time, pickle, numpy as np, torch, torch.nn as nn
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config as C
 import mlib as L
 from sklearn.metrics import roc_auc_score as AUC
 torch.set_num_threads(2)
 name = sys.argv[1]; PYKT = len(sys.argv) > 2
-if name == 'a09': d, names = L.load_assist2009('/tmp/data/raw/corr/skill_builder_data_corrected.csv')
-elif name == 'a17': d, names = L.load_generic('/tmp/data/full/assist2017_full.csv')
-else: d, names = L.load_generic('/tmp/data/full/algebra2005_full.csv')
-G = pickle.load(open(f'/tmp/out2/{name}_graph.pkl', 'rb')); tr, te = G['tr'], G['te']
-E = np.load(f'/tmp/out2/{name}_events.npz', allow_pickle=True)
+if name == 'a09': d, names = L.load_assist2009(C.DATA + '/raw/corr/skill_builder_data_corrected.csv')
+elif name == 'a17': d, names = L.load_generic(C.DATA + '/full/assist2017_full.csv')
+else: d, names = L.load_generic(C.DATA + '/full/algebra2005_full.csv')
+G = pickle.load(open(f'{C.OUT}/{name}_graph.pkl', 'rb')); tr, te = G['tr'], G['te']
+E = np.load(f'{C.OUT}/{name}_events.npz', allow_pickle=True)
 d = d[(d.original == 1) & (d.skills.str.len() > 0)]
 K = max(names) + 1; Lw = 200
 seqs = {}
@@ -99,4 +99,4 @@ if PYKT:
         print('pykt ep', ep, round(a, 4), flush=True)
     m.load_state_dict(state); res['dkt_pykt'] = score(m); res['pykt_epochs'] = ep; res['pykt_val'] = best; res['pykt_s'] = time.time() - t0
     print('DKT pyKT', AUC(E['y'][ok], res['dkt_pykt'][ok]), flush=True)
-pickle.dump(res, open(f'/tmp/out2/{name}_seq.pkl', 'wb'))
+pickle.dump(res, open(f'{C.OUT}/{name}_seq.pkl', 'wb'))

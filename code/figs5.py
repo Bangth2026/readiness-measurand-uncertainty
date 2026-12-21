@@ -1,8 +1,9 @@
 """Figures for revision 5. usage: python figs5.py"""
-import pickle, numpy as np, matplotlib
+import sys, os, pickle, numpy as np, matplotlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config as C
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-O = '/tmp/out2/'; F = '/tmp/out5/fig/'
+O = C.OUT + '/'; F = C.FIG + '/'
 DS = [('a09', 'ASSISTments 2009'), ('a17', 'ASSISTments 2017'), ('alg', 'Algebra 2005-2006')]
 R = {n: pickle.load(open(O + n + '_R.pkl', 'rb')) for n, _ in DS}; P = {n: pickle.load(open(O + n + '_post.pkl', 'rb')) for n, _ in DS}; P3 = {n: pickle.load(open(O + n + '_post3.pkl', 'rb')) for n, _ in DS}
 COL = ['#1f4e79', '#c55a11', '#548235']

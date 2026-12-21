@@ -1,11 +1,11 @@
 """Calibration conditional on the number of inputs (extension of Sec. 7.3). usage: python condcal.py {a09|a17|alg}"""
-import sys, pickle, numpy as np
-sys.path.insert(0, '/tmp/code2'); import mlib as L
+import sys, os, pickle, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config as C; import mlib as L
 from sklearn.metrics import brier_score_loss as BS
 name = sys.argv[1]
-if name == 'a09': d, names = L.load_assist2009('/tmp/data/raw/corr/skill_builder_data_corrected.csv')
-elif name == 'a17': d, names = L.load_generic('/tmp/data/full/assist2017_full.csv')
-else: d, names = L.load_generic('/tmp/data/full/algebra2005_full.csv')
+if name == 'a09': d, names = L.load_assist2009(C.DATA + '/raw/corr/skill_builder_data_corrected.csv')
+elif name == 'a17': d, names = L.load_generic(C.DATA + '/full/assist2017_full.csv')
+else: d, names = L.load_generic(C.DATA + '/full/algebra2005_full.csv')
 K = max(names) + 1; ev, _ = L.build_events(d); users = sorted(set(d.user_id)); tr, te = L.split_users(users, 42)
 evtr = [e for e in ev if e[0] in tr]; evte = [e for e in ev if e[0] in te]; base = float(np.mean([e[2] for e in evtr]))
 def ninp(Fx, w): return np.bincount(Fx.ev_of, (~np.isnan(w)).astype(float), Fx.n)
@@ -26,4 +26,4 @@ for lo, hi in S:
     me = m & (n >= lo) & (n < hi)
     R['strata'].append(dict(lo=lo, hi=hi, n=int(me.sum()), bias_global=float(pg[me].mean() - y[me].mean()), bias_cond=float(pc[me].mean() - y[me].mean()),
                             ece_global=L.ece(pg[me], y[me])[0], ece_cond=L.ece(pc[me], y[me])[0]))
-print(name, R); pickle.dump(R, open(f'/tmp/out2/{name}_condcal.pkl', 'wb'))
+print(name, R); pickle.dump(R, open(f'{C.OUT}/{name}_condcal.pkl', 'wb'))

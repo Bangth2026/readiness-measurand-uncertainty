@@ -1,7 +1,7 @@
 """Revision-2 measurement analysis for one dataset.
 usage: python run_all.py {a09|a17|alg} [n_partitions]"""
-import sys, time, pickle, numpy as np
-sys.path.insert(0, '/tmp/code2')
+import sys, os, time, pickle, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config as C
 import mlib as L
 from sklearn.metrics import roc_auc_score as AUC, brier_score_loss as BS
 from sklearn.linear_model import LogisticRegression
@@ -11,9 +11,9 @@ from scipy.special import logit, expit
 name = sys.argv[1]; NPART = int(sys.argv[2]) if len(sys.argv) > 2 else 20
 T0 = time.time()
 def log(*a): print(f'[{time.time()-T0:7.1f}s]', *a, flush=True)
-if name == 'a09': d, names = L.load_assist2009('/tmp/data/raw/corr/skill_builder_data_corrected.csv')
-elif name == 'a17': d, names = L.load_generic('/tmp/data/full/assist2017_full.csv')
-else: d, names = L.load_generic('/tmp/data/full/algebra2005_full.csv')
+if name == 'a09': d, names = L.load_assist2009(C.DATA + '/raw/corr/skill_builder_data_corrected.csv')
+elif name == 'a17': d, names = L.load_generic(C.DATA + '/full/assist2017_full.csv')
+else: d, names = L.load_generic(C.DATA + '/full/algebra2005_full.csv')
 K = max(names) + 1; nsk = len(names)
 ev, cnt = L.build_events(d)
 users = sorted(set(d.user_id))
@@ -251,10 +251,10 @@ R['pfa']['ci'] = pb_boot['pfa']['ci']; R['pfa']['delta_vs_phi'] = pdl[('pfa', 'p
 log('pfa', R['pfa'])
 
 # save per-event arrays for the sequence-model / model-uncertainty step
-np.savez(f'/tmp/out2/{name}_events.npz', uid=F.uid, order=np.array([e[4] for e in evte]), y=y, phi=phi, phic=phic, has=has, u_mu=u_mu,
+np.savez(f'{C.OUT}/{name}_events.npz', uid=F.uid, order=np.array([e[4] for e in evte]), y=y, phi=phi, phic=phic, has=has, u_mu=u_mu,
          u_w=u_w_mc, u_g=u_g, u_c=u_c, ninp=ninp, p_lr=p_lr, p_lrc=p_lrc, u_lr=PPc.std(0, ddof=1))
-pickle.dump(dict(W=W, names=names, tr=tr, te=te), open(f'/tmp/out2/{name}_graph.pkl', 'wb'))
-pickle.dump(R, open(f'/tmp/out2/{name}_R.pkl', 'wb'))
+pickle.dump(dict(W=W, names=names, tr=tr, te=te), open(f'{C.OUT}/{name}_graph.pkl', 'wb'))
+pickle.dump(R, open(f'{C.OUT}/{name}_R.pkl', 'wb'))
 log('main done')
 
 # ================================================================ repeatability of all characteristics (M6)
@@ -280,5 +280,5 @@ for seed in range(100, 100 + NPART):
                     share_mu=float(np.mean(um_[h_] ** 2 / (um_[h_] ** 2 + uw_[h_] ** 2))), u_phic=float(np.median(uc_[h_]))))
     log('rep', REP[-1])
 R['repeat'] = REP
-pickle.dump(R, open(f'/tmp/out2/{name}_R.pkl', 'wb'))
+pickle.dump(R, open(f'{C.OUT}/{name}_R.pkl', 'wb'))
 log('all done')

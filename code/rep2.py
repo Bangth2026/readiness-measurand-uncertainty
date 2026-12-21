@@ -1,14 +1,14 @@
 """Revision 3 (N5, N6): discrimination of all readings over repeated partitions, and the keep-or-calibrate
 decision made on cross-fitted TRAINING data. usage: python rep2.py {a09|a17|alg} NPART"""
-import sys, pickle, numpy as np
-sys.path.insert(0, '/tmp/code2'); import mlib as L
+import sys, os, pickle, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config as C; import mlib as L
 from sklearn.metrics import roc_auc_score as AUC, brier_score_loss as BS
 from sklearn.linear_model import LogisticRegression
 from scipy.special import logit
 name = sys.argv[1]; NP = int(sys.argv[2])
-if name == 'a09': d, names = L.load_assist2009('/tmp/data/raw/corr/skill_builder_data_corrected.csv')
-elif name == 'a17': d, names = L.load_generic('/tmp/data/full/assist2017_full.csv')
-else: d, names = L.load_generic('/tmp/data/full/algebra2005_full.csv')
+if name == 'a09': d, names = L.load_assist2009(C.DATA + '/raw/corr/skill_builder_data_corrected.csv')
+elif name == 'a17': d, names = L.load_generic(C.DATA + '/full/assist2017_full.csv')
+else: d, names = L.load_generic(C.DATA + '/full/algebra2005_full.csv')
 K = max(names) + 1; ev, _ = L.build_events(d); users = sorted(set(d.user_id))
 def feats(evs, dt):
     a = np.array([(e[5] + .5) / (e[6] + 1) for e in evs]); nall = np.array([e[6] for e in evs], float)
@@ -50,4 +50,4 @@ m0, aux = run(42); R['main'] = m0; R['decision'] = decision(*aux); print('main',
 R['rep'] = []
 for s in range(100, 100 + NP):
     r, _ = run(s); R['rep'].append(r); print(r, flush=True)
-pickle.dump(R, open(f'/tmp/out2/{name}_rep2.pkl', 'wb'))
+pickle.dump(R, open(f'{C.OUT}/{name}_rep2.pkl', 'wb'))

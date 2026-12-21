@@ -1,17 +1,17 @@
 """Revision 3: per-event uncertainty of the RAW logistic (Rasch-type) indication, which the keep-or-calibrate rule retains.
 u_mu: LPU through the learner-ability input; u_W: learner-level bootstrap of difficulties and coefficients (M = 200);
 u_c = (u_mu^2 + u_W^2)^1/2. Same events and order as {name}_events.npz. usage: python logit_unc.py {a09|a17|alg}"""
-import sys, pickle, numpy as np
-sys.path.insert(0, '/tmp/code2'); import mlib as L
+import sys, os, pickle, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config as C; import mlib as L
 from sklearn.linear_model import LogisticRegression
 from scipy.special import logit
 name = sys.argv[1]
-if name == 'a09': d, names = L.load_assist2009('/tmp/data/raw/corr/skill_builder_data_corrected.csv')
-elif name == 'a17': d, names = L.load_generic('/tmp/data/full/assist2017_full.csv')
-else: d, names = L.load_generic('/tmp/data/full/algebra2005_full.csv')
-ev, _ = L.build_events(d); G = pickle.load(open(f'/tmp/out2/{name}_graph.pkl', 'rb')); tr, te = G['tr'], G['te']
+if name == 'a09': d, names = L.load_assist2009(C.DATA + '/raw/corr/skill_builder_data_corrected.csv')
+elif name == 'a17': d, names = L.load_generic(C.DATA + '/full/assist2017_full.csv')
+else: d, names = L.load_generic(C.DATA + '/full/algebra2005_full.csv')
+ev, _ = L.build_events(d); G = pickle.load(open(f'{C.OUT}/{name}_graph.pkl', 'rb')); tr, te = G['tr'], G['te']
 evtr = [e for e in ev if e[0] in tr]; evte = [e for e in ev if e[0] in te]
-E = np.load(f'/tmp/out2/{name}_events.npz', allow_pickle=True); assert len(evte) == len(E['y'])
+E = np.load(f'{C.OUT}/{name}_events.npz', allow_pickle=True); assert len(evte) == len(E['y'])
 def feats(evs, dt):
     a = np.array([(e[5] + .5) / (e[6] + 1) for e in evs]); nall = np.array([e[6] for e in evs], float)
     return np.column_stack([logit(np.array([dt.get(e[1], dt['_all']) for e in evs])), logit(a), np.log1p(nall)]), a, nall
@@ -33,4 +33,4 @@ for m in range(200):
     P.append(lrb.predict_proba(feats(evte, dtb)[0])[:, 1])
 u_w = np.std(P, 0, ddof=1); u_c = np.sqrt(u_mu ** 2 + u_w ** 2)
 print(name, 'auc check', np.allclose(p, E['p_lr']), np.median(u_mu), np.median(u_w), np.median(u_c))
-pickle.dump(dict(p=p, u_mu=u_mu, u_w=u_w, u_c=u_c), open(f'/tmp/out2/{name}_logit_unc.pkl', 'wb'))
+pickle.dump(dict(p=p, u_mu=u_mu, u_w=u_w, u_c=u_c), open(f'{C.OUT}/{name}_logit_unc.pkl', 'wb'))

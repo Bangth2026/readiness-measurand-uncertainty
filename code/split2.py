@@ -1,16 +1,16 @@
 """Two DKT reference functions trained on disjoint halves of the training learners (revision 3, N1).
 Each half: ensemble of 2 seeds, same configuration as seq2.py. usage: python split2.py {a09|a17|alg}"""
-import sys, time, pickle, numpy as np, torch, torch.nn as nn
-sys.path.insert(0, '/tmp/code2')
+import sys, os, time, pickle, numpy as np, torch, torch.nn as nn
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config as C
 import mlib as L
 from sklearn.metrics import roc_auc_score as AUC
 torch.set_num_threads(2)
 name = sys.argv[1]
-if name == 'a09': d, names = L.load_assist2009('/tmp/data/raw/corr/skill_builder_data_corrected.csv')
-elif name == 'a17': d, names = L.load_generic('/tmp/data/full/assist2017_full.csv')
-else: d, names = L.load_generic('/tmp/data/full/algebra2005_full.csv')
-G = pickle.load(open(f'/tmp/out2/{name}_graph.pkl', 'rb')); tr, te = G['tr'], G['te']
-E = np.load(f'/tmp/out2/{name}_events.npz', allow_pickle=True)
+if name == 'a09': d, names = L.load_assist2009(C.DATA + '/raw/corr/skill_builder_data_corrected.csv')
+elif name == 'a17': d, names = L.load_generic(C.DATA + '/full/assist2017_full.csv')
+else: d, names = L.load_generic(C.DATA + '/full/algebra2005_full.csv')
+G = pickle.load(open(f'{C.OUT}/{name}_graph.pkl', 'rb')); tr, te = G['tr'], G['te']
+E = np.load(f'{C.OUT}/{name}_events.npz', allow_pickle=True)
 d = d[(d.original == 1) & (d.skills.str.len() > 0)]
 K = max(names) + 1; Lw = 200
 seqs = {}
@@ -84,4 +84,4 @@ for h, part in zip('AB', halves):
         for _ in range(8): epoch(m, opt, ch)
         ens.append(score(m)); print('half', h, 'seed', seed, round(time.time() - t0), AUC(E['y'][ok], ens[-1][ok]), flush=True)
     res['dkt_' + h] = np.mean(ens, 0)
-pickle.dump(res, open(f'/tmp/out2/{name}_split.pkl', 'wb'))
+pickle.dump(res, open(f'{C.OUT}/{name}_split.pkl', 'wb'))

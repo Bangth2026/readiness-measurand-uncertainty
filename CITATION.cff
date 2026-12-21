@@ -6,7 +6,7 @@ authors:
     given-names: Hai Bang
     affiliation: Saigon International University
     orcid: "https://orcid.org/0000-0001-5094-3128"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-21
 license: MIT
 repository-code: "https://github.com/Bangth2026/readiness-measurand-uncertainty"

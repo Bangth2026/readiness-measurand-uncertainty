@@ -1,13 +1,13 @@
 """One-factor sensitivity of the graph measurement function to N (mastery window), K (shrinkage) and tau (support threshold).
 usage: python sens2.py {a09|a17|alg}"""
-import sys, pickle, numpy as np
-sys.path.insert(0, '/tmp/code2')
+import sys, os, pickle, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config as C
 import mlib as L
 from sklearn.metrics import roc_auc_score as AUC
 name = sys.argv[1]
-if name == 'a09': d, names = L.load_assist2009('/tmp/data/raw/corr/skill_builder_data_corrected.csv')
-elif name == 'a17': d, names = L.load_generic('/tmp/data/full/assist2017_full.csv')
-else: d, names = L.load_generic('/tmp/data/full/algebra2005_full.csv')
+if name == 'a09': d, names = L.load_assist2009(C.DATA + '/raw/corr/skill_builder_data_corrected.csv')
+elif name == 'a17': d, names = L.load_generic(C.DATA + '/full/assist2017_full.csv')
+else: d, names = L.load_generic(C.DATA + '/full/algebra2005_full.csv')
 K = max(names) + 1; users = sorted(set(d.user_id)); tr, te = L.split_users(users, 42)
 out = []
 def run(tag, val):
@@ -25,4 +25,4 @@ for k in [0, 10, 50, 200]:
 L.K_SHR = 50
 for t in [10, 30, 100]:
     L.TAU = t; run('tau', t)
-pickle.dump(out, open(f'/tmp/out2/{name}_sens.pkl', 'wb'))
+pickle.dump(out, open(f'{C.OUT}/{name}_sens.pkl', 'wb'))

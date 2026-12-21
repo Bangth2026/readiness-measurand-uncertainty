@@ -1,11 +1,11 @@
 """Model (definitional) uncertainty u_D and application of the procedure to DKT.
 usage: python post_seq.py {a09|a17|alg}"""
-import sys, pickle, numpy as np
-sys.path.insert(0, '/tmp/code2')
+import sys, os, pickle, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config as C
 import mlib as L
 from sklearn.metrics import roc_auc_score as AUC, brier_score_loss as BS
 name = sys.argv[1]
-E = np.load(f'/tmp/out2/{name}_events.npz', allow_pickle=True); S = pickle.load(open(f'/tmp/out2/{name}_seq.pkl', 'rb'))
+E = np.load(f'{C.OUT}/{name}_events.npz', allow_pickle=True); S = pickle.load(open(f'{C.OUT}/{name}_seq.pkl', 'rb'))
 ok = S['ok'] & E['has']
 y = E['y'][ok]; uid = E['uid'][ok]
 pD = S['dkt_ens'][:, ok].mean(0); uD_ens = S['dkt_ens'][:, ok].std(0, ddof=1)
@@ -45,4 +45,4 @@ b, dl, _ = L.cluster_boot(uid, y, scores, B=1000, seed=31, pairs=[('dkt', 'phi')
 R['cmp'] = b; R['cmp_delta'] = dl; R['brier'] = {k: BS(y, np.clip(v, 0, 1)) for k, v in scores.items()}
 R['seq_meta'] = {k: S[k] for k in S if k.endswith('_s') or k.startswith('pykt')}
 print(R)
-pickle.dump(R, open(f'/tmp/out2/{name}_post.pkl', 'wb'))
+pickle.dump(R, open(f'{C.OUT}/{name}_post.pkl', 'wb'))

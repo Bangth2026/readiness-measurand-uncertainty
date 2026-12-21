@@ -17,5 +17,13 @@
     "knowledge tracing"
   ],
   "description": "Code to reproduce the measurement procedure, uncertainty budgets (LPU, Monte Carlo, definitional component) and figures of the paper submitted to Measurement.",
-  "version": "1.0.0"
+  "version": "1.0.1",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Bangth2026/readiness-measurand-uncertainty",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Code only; the datasets are not redistributed (see README for their sources and licences)."
 }
