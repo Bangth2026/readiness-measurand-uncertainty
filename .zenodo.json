@@ -1,7 +1,21 @@
 {
-  "title": "Learner readiness as an indirect measurand: calibration, uncertainty budget and definitional uncertainty (code)",
+  "title": "Learner readiness for an unpractised skill as an indirect measurand: calibration, uncertainty budget and definitional uncertainty (code)",
   "upload_type": "software",
-  "creators": [{"name": "Truong, Hai Bang", "affiliation": "Saigon International University", "orcid": "0000-0001-5094-3128"}],
+  "creators": [
+    {
+      "name": "Truong, Hai Bang",
+      "affiliation": "Saigon International University",
+      "orcid": "0000-0001-5094-3128"
+    }
+  ],
   "license": "MIT",
-  "keywords": ["measurement uncertainty", "definitional uncertainty", "Monte Carlo method", "calibration", "knowledge tracing"]
+  "keywords": [
+    "measurement uncertainty",
+    "definitional uncertainty",
+    "Monte Carlo method",
+    "calibration",
+    "knowledge tracing"
+  ],
+  "description": "Code to reproduce the measurement procedure, uncertainty budgets (LPU, Monte Carlo, definitional component) and figures of the paper submitted to Measurement.",
+  "version": "1.0.0"
 }
