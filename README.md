@@ -1,6 +1,6 @@
 # Learner readiness as an indirect measurand: calibration, uncertainty budget and definitional uncertainty
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25470984.svg)](https://doi.org/10.5281/zenodo.25470984)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25470983.svg)](https://doi.org/10.5281/zenodo.25470983)
 
 
 Code for the manuscript "Learner readiness for an unpractised skill as an indirect measurand: calibration,
