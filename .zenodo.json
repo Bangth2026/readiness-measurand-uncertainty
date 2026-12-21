@@ -1,0 +1,7 @@
+{
+  "title": "Learner readiness as an indirect measurand: calibration, uncertainty budget and definitional uncertainty (code)",
+  "upload_type": "software",
+  "creators": [{"name": "Truong, Hai Bang", "affiliation": "Saigon International University", "orcid": "0000-0001-5094-3128"}],
+  "license": "MIT",
+  "keywords": ["measurement uncertainty", "definitional uncertainty", "Monte Carlo method", "calibration", "knowledge tracing"]
+}
