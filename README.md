@@ -22,10 +22,11 @@ Set the data paths at the top of `run_all.py`, `seq2.py`, `split2.py`, `logit_un
 | 3 | `python split2.py {a09,a17,alg}` | two DKT references trained on disjoint halves of the training learners |
 | 4 | `python logit_unc.py {a09,a17,alg}` | uncertainty of the raw Rasch-type logistic function |
 | 5 | `python post_seq.py {a09,a17,alg}` | DKT calibration and budget, comparison of functions |
-| 6 | `python post3.py {a09,a17,alg}` | definitional component by stacked covariance (Eq. 10), within-bin calibration check, u_R |
+| 6 | `python post3.py {a09,a17,alg}` | definitional component by stacked covariance (Eq. 10), within-bin calibration check |
+| 6b | `python post5.py {a09,a17,alg}` | uncertainty about the measurand, u_R = (u_D² + u_c²)^1/2, and its lower bound without u_μ (Eq. 8) |
 | 7 | `python rep2.py a09 20`; `python rep2.py a17 10`; `python rep2.py alg 10` | repeated-partition AUCs, training-data calibration decision |
 | 8 | `python sens2.py a09`; `python ud_robust.py`; `python condcal.py {a09,a17,alg}`; `python worked.py` | sensitivity, robustness of u_D to the reference, conditional calibration, worked budget |
-| 9 | `python figs3.py`; `python eqs3.py`; `python build3.py` | figures and manuscript build (needs pandoc, python-docx) |
+| 9 | `python figs5.py`; `python eqs5.py`; `python build5.py` | figures and manuscript build (needs pandoc, python-docx) |
 
 ## Seeds
 Partition 42; repetitions 100-119; cluster bootstrap 1 (Table 2), 9 (ECE CI), 31 (Table 8); calibration cross-fitting 7;

@@ -5,11 +5,11 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.oxml import parse_xml
 import pickle
-OMML = pickle.load(open('/tmp/eq3/omml.pkl','rb'))
+OMML = pickle.load(open('/tmp/eq5/omml.pkl','rb'))
 
-SRC = '/tmp/ms3/manuscript.md'
-OUT = '/tmp/ms3/Manuscript_Measurement_R3.docx'
-FIG = '/tmp/out3/fig/'
+SRC = '/tmp/ms5/manuscript.md'
+OUT = '/tmp/ms5/Manuscript_Measurement_R5.docx'
+FIG = '/tmp/out5/fig/'
 
 
 A9 = "ASSISTments 2009"; A17 = "ASSISTments 2017"; ALG = "Algebra 2005-2006"
@@ -28,7 +28,7 @@ TABLES = {
  ["u_μ, u_W, u_g", "Uncertainty components from mastery inputs, function parameters, calibration function"],
  ["u_c", "Combined standard uncertainty of the reading, from u_μ, u_W, u_g"],
  ["u_D", "Definitional component, Var(R | Φ_c)^1/2 (lower bound, Eq. (10))"],
- ["u_R", "Uncertainty about the measurand given the reading, Eq. (8)"],
+ ["u_R", "Uncertainty about the measurand given the reading, Eq. (8); u_R,low without u_μ"],
  ["U, U_R", "Expanded uncertainties 2u_c and 2u_R"],
  ["R̃_A^s, R̃_B^s", "Stacked DKT references trained on disjoint halves of the training learners"],
  ["s_r", "Standard deviation over independent learner partitions (intermediate precision)"]]),
@@ -68,9 +68,9 @@ TABLES = {
  ["u_c(Φ_c) by inputs 1-2 / 3-5 / 6-10 / 11-20 / >20", "MCM", "0.117 / 0.082 / 0.060 / 0.051 / 0.036", "n = 1,181 / 1,379 / 1,470 / 1,306 / 2,068"],
  ["u_D(Φ_c)", "Eq. (10), stacked covariance", "0.150", "lower bound; median within-bin calibration slope 1.13"],
  ["u_D(Φ_c), comparison", "variance of full DKT / covariance unstacked", "0.200 / 0.180", "inflated by reference noise and missing Φ_c information"],
- ["u_R, U_R", "Eq. (8)", "0.151, 0.30", "u_D² is 98% of u_R² (mean over events)"],
- ["Events with U < 0.10; U_R < 0.10", "-", "45%; 0%", "-"]]),
-'TABLE6': ("Table 6. Worked budget for one ASSISTments 2009 test reading: target skill Multiplication Fractions, five inputs, first response incorrect. Φ = 0.474, Φ_c = 0.397; u_μ(Φ) = 0.080, u_W(Φ) = 0.007, u_g = 0.022, u_c(Φ_c) = 0.054 (MCM), U = 0.11; u_D = 0.112 for this bin, u_R = 0.115, U_R = 0.23. Diagnostic index c_μ,i (1 − μ_i).", ["Prerequisite c_i", "k/n", "μ_i", "u(μ_i)", "w_i", "u(w_i)", "c_μ,i", "c_μ,i u(μ_i)", "Diagnostic index"], [
+ ["u_R, U_R", "Eq. (8)", "0.167, 0.33", "u_D² is 84% of u_R² (mean over events); without u_μ: 0.151, 0.30"],
+ ["Events with U < 0.10; U_R < 0.20", "-", "45%; 0%", "U_R < 0.30: 8%"]]),
+'TABLE6': ("Table 6. Worked budget for one ASSISTments 2009 test reading: target skill Multiplication Fractions, five inputs, first response incorrect. Φ = 0.474, Φ_c = 0.397; u_μ(Φ) = 0.080, u_W(Φ) = 0.007, u_g = 0.022, u_c(Φ_c) = 0.054 (MCM), U = 0.11; u_D = 0.112 for this bin, u_R = (u_D² + u_c²)^1/2 = 0.124 (0.115 without u_μ), U_R = 0.25. Diagnostic index c_μ,i (1 − μ_i).", ["Prerequisite c_i", "k/n", "μ_i", "u(μ_i)", "w_i", "u(w_i)", "c_μ,i", "c_μ,i u(μ_i)", "Diagnostic index"], [
  ["Venn Diagram", "0/4", "0.100", "0.122", "0.567", "0.037", "0.198", "0.024", "0.178"],
  ["Percent Of", "0/4", "0.100", "0.122", "0.592", "0.032", "0.206", "0.025", "0.186"],
  ["Add./Sub. Positive Decimals", "3/5", "0.583", "0.186", "0.532", "0.026", "0.185", "0.035", "0.077"],
@@ -87,18 +87,18 @@ TABLES = {
  ["u_c(Φ_c)", "0.055 (0.0020)", "0.060 (0.0017)", "0.032 (0.0028)"],
  ["Share of u_μ² in u_c²(Φ)", "0.968 (0.0033)", "0.992 (0.0006)", "0.944 (0.0048)"],
  ["Range of AUC", "0.615-0.634", "0.631-0.662", "0.534-0.567"]]),
-'TABLE8': ("Table 8. Three measurement functions and reference sequence models on the events every method can score (ASSISTments 2009: 7,404; ASSISTments 2017: 15,647; Algebra: 2,529). AUC with learner-level 95% CI (B = 1,000) for the main partition and mean (s_r) over repeated partitions (20, 10, 10) where refitting is cheap. u_c, u_D, U_R and the fraction of events with U_R < 0.10: medians or fractions over events (U_R is the median of per-event values). The Rasch-type function is reported raw, as the training-data decision prescribes. DKT is the reference for u_D and has none of its own.", ["Dataset", "Function", "AUC, main [95% CI]", "AUC, repeated", "Brier", "u_c", "u_D", "U_R", "U_R < 0.10"], [
- [A9, "Graph Φ_c", "0.644 [0.625, 0.663]", "0.625 (0.0055)", "0.222", "0.053", "0.150", "0.30", "0%"],
- [A9, "Rasch-type Φ_L", "0.742 [0.730, 0.755]", "0.730 (0.0052)", "0.198", "0.051", "0.065", "0.14", "8%"],
+'TABLE8': ("Table 8. Three measurement functions and reference sequence models on the events every method can score (ASSISTments 2009: 7,404; ASSISTments 2017: 15,647; Algebra: 2,529). AUC with learner-level 95% CI (B = 1,000) for the main partition and mean (s_r) over repeated partitions (20, 10, 10) where refitting is cheap. u_c, u_D, U_R and the fraction of events with U_R < 0.20: medians or fractions over events (U_R is the median of per-event values; in brackets, the lower bound without u_μ). u_c is the median of the per-event quadrature sum, which need not equal the quadrature sum of the component medians. The Rasch-type function is reported raw, as the training-data decision prescribes. DKT is the reference for u_D and has none of its own.", ["Dataset", "Function", "AUC, main [95% CI]", "AUC, repeated", "Brier", "u_c", "u_D", "U_R [lower bound]", "U_R < 0.20"], [
+ [A9, "Graph Φ_c", "0.644 [0.625, 0.663]", "0.625 (0.0055)", "0.222", "0.053", "0.150", "0.33 [0.30]", "0%"],
+ [A9, "Rasch-type Φ_L", "0.742 [0.730, 0.755]", "0.730 (0.0052)", "0.198", "0.051", "0.065", "0.18 [0.14]", "71%"],
  [A9, "DKT ensemble", "0.765 [0.753, 0.777]", "-", "0.190 (cal.)", "0.062", "-", "-", "-"],
  [A9, "DKT, pyKT configuration", "0.766 [0.753, 0.778]", "-", "0.190", "-", "-", "-", "-"],
  [A9, "SAKT", "0.746 [0.733, 0.759]", "-", "0.200", "-", "-", "-", "-"],
- [A17, "Graph Φ_c", "0.649 [0.633, 0.665]", "0.648 (0.0089)", "0.220", "0.060", "0.127", "0.25", "0%"],
- [A17, "Rasch-type Φ_L", "0.714 [0.702, 0.725]", "0.710 (0.0042)", "0.205", "0.052", "0.044", "0.10", "65%"],
+ [A17, "Graph Φ_c", "0.649 [0.633, 0.665]", "0.648 (0.0089)", "0.220", "0.060", "0.127", "0.28 [0.25]", "1%"],
+ [A17, "Rasch-type Φ_L", "0.714 [0.702, 0.725]", "0.710 (0.0042)", "0.205", "0.052", "0.044", "0.14 [0.10]", "83%"],
  [A17, "DKT ensemble", "0.727 [0.715, 0.738]", "-", "0.201 (cal.)", "0.051", "-", "-", "-"],
  [A17, "SAKT", "0.713 [0.700, 0.724]", "-", "0.204", "-", "-", "-", "-"],
- [ALG, "Graph Φ_c", "0.553 [0.527, 0.578]", "0.552 (0.0104)", "0.240", "0.028", "0.250", "0.50", "0%"],
- [ALG, "Rasch-type Φ_L", "0.816 [0.797, 0.832]", "0.815 (0.0081)", "0.169", "0.040", "0.054", "0.13", "18%"],
+ [ALG, "Graph Φ_c", "0.553 [0.527, 0.578]", "0.552 (0.0104)", "0.240", "0.028", "0.250", "0.50 [0.50]", "0%"],
+ [ALG, "Rasch-type Φ_L", "0.816 [0.797, 0.832]", "0.815 (0.0081)", "0.169", "0.040", "0.054", "0.14 [0.13]", "90%"],
  [ALG, "DKT ensemble", "0.818 [0.800, 0.834]", "-", "0.170 (cal.)", "0.064", "-", "-", "-"],
  [ALG, "SAKT", "0.793 [0.775, 0.811]", "-", "0.190", "-", "-", "-", "-"]]),
 'TABLE9': ("Table 9. Reproducibility of the graph procedure on three datasets (identical event rule, parameters and seeds; main partition). Uncertainties are medians over test events with at least one input.", ["Characteristic", A9, A17, ALG], [
@@ -121,7 +121,8 @@ TABLES = {
  ["Events with U < 0.10 (u_c only)", "45%", "33%", "74%"],
  ["u_D(Φ_c), Eq. (10) (variance estimator)", "0.150 (0.200)", "0.127 (0.160)", "0.250 (0.280)"],
  ["Median within-bin calibration slope of stacked reference", "1.13", "1.07", "0.99"],
- ["u_R, U_R (share of u_D² in u_R²)", "0.151, 0.30 (98%)", "0.127, 0.25 (99%)", "0.251, 0.50 (99%)"],
+ ["u_R, U_R (share of u_D² in u_R²)", "0.167, 0.33 (84%)", "0.141, 0.28 (74%)", "0.251, 0.50 (97%)"],
+ ["u_R without u_μ (lower bound)", "0.151", "0.127", "0.251"],
  ["Next response: mean prediction / observed", "0.572 / 0.664", "0.415 / 0.448", "0.660 / 0.700"],
  ["Coverage of 95% beta-binomial interval, next five", "97.9%", "97.6%", "98.3%"]]),
 'TABLE10': ("Table 10. Sensitivity of the graph function to its parameters on ASSISTments 2009 (one parameter varied at a time; baseline N = 5, K = 50, τ = 30; main partition).", ["Setting", "Edges", "AUC of Φ", "ECE raw", "u_μ(Φ)"], [
@@ -130,7 +131,7 @@ TABLES = {
  ["τ = 10", "5,909", "0.635", "0.086", "0.058"], ["τ = 100", "865", "0.609", "0.089", "0.074"]]),
 }
 FIGS = {
-'FIG1': ('fig1_model.png', 6.3, "Fig. 1. Estimator-independent measurement model. Mastery inputs (component u_μ) and the parameters of the measurement function f (u_W) give the indication Φ; the calibration function g (u_g) gives the measured value Φ_c, whose combined uncertainty u_c describes the dispersion of the reading. The definitional component u_D, the dispersion of R(s,t) among learners with the same Φ_c, enters the uncertainty about the measurand given the reading, U_R. Reference information for calibration consists of outcome frequencies (dashed arrow)."),
+'FIG1': ('fig1_model.png', 6.3, "Fig. 1. Estimator-independent measurement model. Mastery inputs (component u_μ) and the parameters of the measurement function f (u_W) give the indication Φ; the calibration function g (u_g) gives the measured value Φ_c, whose combined uncertainty u_c describes the dispersion of the reading. The definitional component u_D, the dispersion of R(s,t) among learners with the same Φ_c, enters, together with u_c, the uncertainty about the measurand given the reading, U_R. Reference information for calibration consists of outcome frequencies (dashed arrow)."),
 'FIG2': ('fig2_reliability.png', 3.3, "Fig. 2. Calibration diagram of the graph function on the ASSISTments 2009 test events (ten equal-frequency bins; bins merge where the calibrated value is tied). The raw curve is not monotone: it falls between the 7th and 8th bins and again in the top bin. The shaded band marks the range of the calibrated value (0.16-0.71)."),
 'FIG4': ('fig4_uncertainty.png', 3.6, "Fig. 4. Median combined standard uncertainty u_c(Φ_c) (Monte Carlo, μ, W and g varied jointly) by number of input quantities on the three datasets. The dotted line corresponds to U = 2u_c = 0.10."),
 'FIG5': ('fig5_budget.png', 6.3, "Fig. 5. Median combined uncertainty of the reading u_c (inputs, parameters, calibration) and lower bound of the definitional component u_D (Eq. (10)) for the three measurement functions on the three datasets. DKT serves as the reference for u_D and has no bound of its own."),
@@ -168,7 +169,7 @@ Algorithm 5. Lower bound of the definitional component (Eq. (10))
 2: calibrate and stack each reference with Φ_c: logistic regression of y on logit R̃, logit Φ_c and their product, cross-fitted over test learners
 3: split events into ten equal-frequency bins of Φ_c
 4: for each bin b: u_D²(b) ← max(Cov(R̃_A^s, R̃_B^s in b), 0); check: slope of y on (R̃_A^s + R̃_B^s)/2 in b
-5: u_R ← (u_D² + u_W² + u_g²)^1/2; U_R ← 2 u_R"""
+5: u_R ← (u_D² + u_c²)^1/2, lower bound (u_D² + u_W² + u_g²)^1/2; U_R ← 2 u_R"""
 
 doc = Document()
 st = doc.styles['Normal']; st.font.name = 'Times New Roman'; st.font.size = Pt(12)

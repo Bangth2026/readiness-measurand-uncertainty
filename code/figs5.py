@@ -1,8 +1,8 @@
-"""Figures for revision 2. usage: python figs2.py"""
+"""Figures for revision 5. usage: python figs5.py"""
 import pickle, numpy as np, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-O = '/tmp/out2/'; F = '/tmp/out3/fig/'
+O = '/tmp/out2/'; F = '/tmp/out5/fig/'
 DS = [('a09', 'ASSISTments 2009'), ('a17', 'ASSISTments 2017'), ('alg', 'Algebra 2005-2006')]
 R = {n: pickle.load(open(O + n + '_R.pkl', 'rb')) for n, _ in DS}; P = {n: pickle.load(open(O + n + '_post.pkl', 'rb')) for n, _ in DS}; P3 = {n: pickle.load(open(O + n + '_post3.pkl', 'rb')) for n, _ in DS}
 COL = ['#1f4e79', '#c55a11', '#548235']
@@ -21,10 +21,10 @@ box(45.5, 18, 16, 11, 'Measurement\nfunction $f$\nindication $\\Phi$')
 box(66, 18, 15, 11, 'Calibration\n$\\Phi_c=g(\\Phi)$\nsource: $u_g$')
 box(85.5, 18, 14, 11, 'Measured value $\\Phi_c$\nreading: $U=2u_c$', fc='#fbe5d6')
 box(66, 36, 33.5, 8.5, 'Definitional component $u_D$: dispersion of $R(s,t)$\namong learners with the same $\\Phi_c$', fc='#fff2cc')
-box(82.5, 3, 17, 10, 'About the measurand:\n$U_R=2\\,(u_D^2+u_W^2+u_g^2)^{1/2}$', fc='#fbe5d6')
+box(82.5, 3, 17, 10, 'About the measurand:\n$U_R=2\\,(u_D^2+u_c^2)^{1/2}$', fc='#fbe5d6')
 box(45.5, 3, 33, 9, 'Measurand $R(s,t)=P(Y_{s,t}=1\\mid\\theta_s,t)$\nreference: outcome frequencies (aggregate only)', fc='#f2f2f2')
 arr(18, 35.5, 22, 35.5); arr(18, 11.5, 22, 11.5); arr(41.5, 35, 45.5, 26); arr(41.5, 12, 45.5, 21)
-arr(62, 23.5, 66, 23.5); arr(81.5, 23.5, 85.5, 23.5); arr(92.5, 36, 92.5, 29.5); arr(92.5, 18, 92.5, 13)
+arr(62, 23.5, 66, 23.5); arr(81.5, 23.5, 85.5, 23.5); arr(83.3, 36, 83.3, 13.5); arr(92.5, 18, 92.5, 13)
 arr(63, 12, 73.5, 18, c='#777', ls='--')
 fig.tight_layout(); fig.savefig(F + 'fig1_model.png', dpi=300); plt.close(fig)
 plt.rcParams.update({'font.size': 9})
@@ -49,6 +49,7 @@ for ax, (n, nm) in zip(axs, DS):
     p = P3[n]; names = ['Graph $\\Phi_c$', 'Rasch-type', 'DKT ens.']
     uc = [p['graph']['u_c'], p['logistic']['u_c'], P[n]['dkt']['u_c']]; ud = [p['graph']['uD_stack'], p['logistic']['uD_stack']]
     x = np.arange(3); ax.bar(x - 0.18, uc, 0.36, color=COL[0], label='$u_c$ (reading)'); ax.bar(x[:2] + 0.18, ud, 0.36, color='#bf9000', label='$u_D$ (lower bound)')
+    ax.set_xlim(-0.6, 2.6); ax.text(2 + 0.2, 0.004, 'reference (no $u_D$)', ha='center', va='bottom', fontsize=6, color='#7f6000', rotation=90)
     ax.set_xticks(x); ax.set_xticklabels(names, fontsize=7); ax.set_title(nm, fontsize=8)
 axs[0].set_ylabel('Median standard uncertainty'); axs[0].legend(fontsize=6.5, loc='upper right'); fig.tight_layout(); fig.savefig(F + 'fig5_budget.png', dpi=300); plt.close(fig)
 # ---------------- Fig 5: calibration slope and bias by strata (M4)
